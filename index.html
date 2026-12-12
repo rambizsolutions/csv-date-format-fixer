@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>CSV Date Format Detector</title>
+<link rel="stylesheet" href="assets/styles.css">
+</head>
+<body>
+<header>
+  <h1>CSV Date Format Detector</h1>
+  <p class="sub">Drop a CSV, pick the date column, resolve DD/MM vs MM/DD ambiguity, preview ISO-8601, export fixed CSV + a reusable JSON format profile.</p>
+</header>
+
+<main>
+  <section class="panel" id="drop-panel">
+    <div id="dropzone" class="dropzone" tabindex="0" role="button" aria-label="Drop CSV file or click to choose">
+      <strong>Drop a CSV here</strong> or click to choose a file
+      <input type="file" id="file-input" accept=".csv,text/csv" hidden>
+    </div>
+    <div class="row">
+      <label for="paste-area">…or paste CSV text</label>
+      <textarea id="paste-area" rows="4" placeholder="date,amount&#10;01/02/2024,10"></textarea>
+      <button id="load-paste" type="button">Load pasted CSV</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="config-panel">
+    <div class="row">
+      <label for="col-select">Date column</label>
+      <select id="col-select"></select>
+    </div>
+    <div class="row">
+      <label for="format-select">Pinned format</label>
+      <select id="format-select"></select>
+    </div>
+    <div class="row">
+      <label for="tz-select">Timezone for ambiguous dates</label>
+      <select id="tz-select">
+        <option value="UTC">UTC</option>
+        <option value="local">Local</option>
+      </select>
+    </div>
+    <div class="row">
+      <label><input type="checkbox" id="keep-original"> Keep original column alongside ISO</label>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="report-panel">
+    <h2>Ambiguity report</h2>
+    <div id="report-summary" class="summary"></div>
+    <div class="table-wrap">
+      <table id="report-table">
+        <thead><tr><th>Row</th><th>Raw</th><th>Detected</th><th>ISO</th><th>Flag</th></tr></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="preview-panel">
+    <h2>Normalized preview</h2>
+    <div class="table-wrap">
+      <table id="preview-table">
+        <thead></thead>
+        <tbody></tbody>
+      </table>
+    </div>
+    <div class="row actions">
+      <button id="export-csv" type="button">Export fixed CSV</button>
+      <button id="export-profile" type="button">Export JSON format profile</button>
+    </div>
+  </section>
+
+  <section class="panel hidden" id="error-panel">
+    <h2>Problems</h2>
+    <ul id="error-list"></ul>
+  </section>
+</main>
+
+<footer>
+  <p>Offline tool. No data leaves your machine.</p>
+</footer>
+
+<script src="assets/logic.js"></script>
+<script src="assets/app.js"></script>
+</body>
+</html>
